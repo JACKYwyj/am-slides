@@ -617,6 +617,251 @@ body.finale-cinema .cine-bar-b {
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+
+/* ============================================================================
+   DUAL-SCREEN PRESENTER VIEW & CLEAN AUDIENCE MODE
+   ============================================================================ */
+body.clean-audience #spine,
+body.clean-audience #footer-hud,
+body.clean-audience #progress-track,
+body.clean-audience #auto-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.45s ease;
+}
+
+#presenter-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #090b10;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  user-select: text;
+}
+.pr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  background: #111520;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  flex-wrap: wrap;
+}
+.pr-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #facc15;
+  font-weight: 700;
+}
+.pr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  background: rgba(52,211,153,0.14);
+  color: #34d399;
+  border: 1px solid rgba(52,211,153,0.4);
+}
+.pr-timer-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+}
+.pr-timer-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 78px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pr-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #f3f4f6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pr-btn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.45); }
+.pr-btn.on { border-color: #facc15; color: #facc15; background: rgba(250,204,21,0.14); }
+.pr-btn.green { border-color: #34d399; color: #34d399; background: rgba(52,211,153,0.14); }
+.pr-btn.primary {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 26px;
+  font-size: 14px;
+}
+.pr-btn.primary:hover { filter: brightness(1.12); }
+
+.pr-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+  padding: 18px 22px;
+}
+.pr-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.pr-card {
+  background: #121622;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.pr-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pr-scene-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: #facc15;
+  line-height: 1;
+}
+.pr-member {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+.pr-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 6px;
+}
+.pr-step-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(225,29,72,0.18);
+  border: 1px solid rgba(225,29,72,0.45);
+  color: #fda4af;
+}
+.pr-script-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pr-script-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #9ca3af;
+}
+.pr-script-text {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 23px;
+  line-height: 1.65;
+  color: #f9fafb;
+  white-space: pre-wrap;
+  padding-right: 8px;
+}
+.pr-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.pr-next-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fde68a;
+  margin: 6px 0 4px;
+}
+.pr-next-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9ca3af;
+  max-height: 76px;
+  overflow: hidden;
+}
+.pr-list-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pr-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-right: 4px;
+}
+.pr-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #d1d5db;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.pr-list-item:hover { background: rgba(255,255,255,0.1); }
+.pr-list-item.curr {
+  background: rgba(250,204,21,0.16);
+  border-color: #facc15;
+  color: #fff;
+  font-weight: 700;
+}
+.pr-list-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #facc15;
+  min-width: 24px;
+}
+@media (max-width: 900px) {
+  .pr-body { grid-template-columns: 1fr; overflow-y: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -642,6 +887,7 @@ body.finale-cinema .cine-bar-b {
     <button class="hud-btn" id="btn-auto" title="Autoplay Cinema Mode (A)">▶ AUTO: OFF</button>
     <button class="hud-btn" id="btn-music" title="Film Score: Strings, Woodwinds & Synths (M)">♪ SCORE: OFF</button>
     <button class="hud-btn" id="btn-grid" title="32-Scene Map (G)">SCENES</button>
+    <button class="hud-btn" id="btn-presenter" title="Open Dual-Screen Presenter Console (P)">🖥 PRESENTER</button>
     <button class="hud-btn" id="btn-notes" title="Full Member Script (N)">SCRIPT</button>
   </div>
 </header>
@@ -1232,6 +1478,8 @@ body.finale-cinema .cine-bar-b {
   <b>M</b><span>Toggle Film Score (Strings, Woodwinds, Synths)</span>
   <b>N</b><span>Toggle Full Member Script</span>
   <b>G</b><span>Toggle 32-Scene Film Map</span>
+  <b>P</b><span>Open Dual-Screen Presenter Console</span>
+  <b>H</b><span>Hide/Show Audience HUD (Clean Screen)</span>
   <b>F</b><span>Fullscreen Cinema Mode</span>
 </aside>
 <div id="toast"></div>
@@ -9081,9 +9329,292 @@ let idleTimer = null;
 const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => document.body.classList.add('idle'), 2800); };
 window.addEventListener('mousemove', wake); window.addEventListener('keydown', wake);
 
-buildMap();
-goScene(0, 1, false);
-requestAnimationFrame(animate);
+// ============================================================================
+// DUAL-SCREEN PRESENTER CONSOLE (BroadcastChannel + postMessage Fallback)
+// ============================================================================
+const IS_PRESENTER = new URLSearchParams(location.search).get('presenter') === '1';
+const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('am_presenter_sync_v1') : null;
+let presenterWin = null;
+let hudHidden = false;
+
+function broadcastState() {
+  if (IS_PRESENTER) return;
+  const cur = scenes[idxNow];
+  const payload = {
+    type: 'AM_STATE',
+    idx: idxNow,
+    step: curStep,
+    maxStep: maxStep(cur, idxNow),
+    autoOn: autoOn,
+    musicOn: score.enabled,
+    hudHidden: hudHidden
+  };
+  if (syncChannel) syncChannel.postMessage(payload);
+  if (presenterWin && !presenterWin.closed) {
+    try { presenterWin.postMessage(payload, '*'); } catch (e) {}
+  }
+}
+
+function toggleAudienceHud(force = null) {
+  hudHidden = force !== null ? force : !hudHidden;
+  document.body.classList.toggle('clean-audience', hudHidden);
+  showToast(hudHidden ? 'Clean Audience Screen ON (Press H to restore)' : 'Audience HUD Restored');
+  broadcastState();
+}
+
+function openPresenterConsole() {
+  const baseUrl = location.href.split('?')[0].split('#')[0];
+  presenterWin = window.open(baseUrl + '?presenter=1', 'am_presenter_console', 'width=1200,height=780');
+  if (!presenterWin) {
+    showToast('Please allow pop-ups to open Presenter Console');
+    return;
+  }
+  showToast('Presenter Console Opened — Drag to your laptop screen');
+  setTimeout(broadcastState, 500);
+}
+
+// Hook state changes to broadcast automatically
+const _origGoScene = goScene;
+goScene = function(n, dir = 1, revealAll = false) {
+  _origGoScene(n, dir, revealAll);
+  broadcastState();
+};
+const _origApplyStep = applyStep;
+applyStep = function(el, st) {
+  _origApplyStep(el, st);
+  broadcastState();
+};
+const _origToggleAuto = toggleAuto;
+toggleAuto = function(force = null) {
+  _origToggleAuto(force);
+  broadcastState();
+};
+const _origScoreToggle = score.toggle.bind(score);
+score.toggle = function(force = null) {
+  _origScoreToggle(force);
+  broadcastState();
+};
+
+function handlePresenterCommand(msg) {
+  if (!msg || msg.type !== 'AM_CMD') return;
+  if (msg.cmd === 'next') next(!!msg.shift);
+  else if (msg.cmd === 'prev') prev(!!msg.shift);
+  else if (msg.cmd === 'goto') goScene(msg.value, msg.value > idxNow ? 1 : -1, false);
+  else if (msg.cmd === 'toggleAuto') toggleAuto();
+  else if (msg.cmd === 'toggleMusic') score.toggle();
+  else if (msg.cmd === 'toggleHud') toggleAudienceHud();
+  else if (msg.cmd === 'replayFinale') {
+    sceneStartTime = performance.now();
+    if (worlds['horizon'] && worlds['horizon'].reset) worlds['horizon'].reset();
+    broadcastState();
+  }
+  else if (msg.cmd === 'ping') broadcastState();
+}
+
+if (!IS_PRESENTER) {
+  if (syncChannel) syncChannel.onmessage = (e) => handlePresenterCommand(e.data);
+  window.addEventListener('message', (e) => handlePresenterCommand(e.data));
+
+  const btnPres = document.getElementById('btn-presenter');
+  if (btnPres) btnPres.onclick = (e) => { e.stopPropagation(); openPresenterConsole(); };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'p') openPresenterConsole();
+    else if (e.key.toLowerCase() === 'h') toggleAudienceHud();
+  });
+
+  buildMap();
+  goScene(0, 1, false);
+  requestAnimationFrame(animate);
+} else {
+  // ---------------- PRESENTER CONSOLE MODE (?presenter=1) ----------------
+  document.title = 'PRESENTER CONSOLE · Ashley Madison (Group 5)';
+  // Hide main 3D canvas & scenes so GPU stays cool
+  document.getElementById('world-canvas').style.display = 'none';
+  document.getElementById('scenes').style.display = 'none';
+  document.getElementById('spine').style.display = 'none';
+  document.getElementById('footer-hud').style.display = 'none';
+  document.getElementById('progress-track').style.display = 'none';
+
+  const sceneMeta = Array.from(scenes).map((s, i) => ({
+    idx: i,
+    act: s.dataset.act || '1',
+    member: s.dataset.member || 'GROUP 5',
+    title: s.dataset.title || `Scene ${i + 1}`,
+    notes: s.dataset.notes || '(No notes for this scene)',
+    cam: s.dataset.cam || ''
+  }));
+
+  const rootEl = document.createElement('div');
+  rootEl.id = 'presenter-root';
+  rootEl.innerHTML = `
+    <div class="pr-top">
+      <div class="pr-brand">
+        <span>🖥 PRESENTER CONSOLE</span>
+        <span class="pr-status" id="pr-conn">● SYNCED</span>
+      </div>
+      <div class="pr-timer-box">
+        <span class="pr-timer-val" id="pr-timer">00:00</span>
+        <button class="pr-btn" id="pr-t-toggle">START</button>
+        <button class="pr-btn" id="pr-t-reset">RESET</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pr-btn" id="pr-hud">CLEAN SCREEN: OFF</button>
+        <button class="pr-btn" id="pr-music">♪ SCORE: OFF</button>
+        <button class="pr-btn" id="pr-auto">▶ AUTO: OFF</button>
+      </div>
+    </div>
+    <div class="pr-body">
+      <div class="pr-main">
+        <div class="pr-card">
+          <div class="pr-meta-row">
+            <div>
+              <div class="pr-member" id="pr-member">MEMBER 1 · INTRODUCTION</div>
+              <div class="pr-title" id="pr-title">Opening: Ashley Madison</div>
+            </div>
+            <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <div class="pr-scene-num" id="pr-num">01 / 32</div>
+              <span class="pr-step-pill" id="pr-step">STEP 0 / 1</span>
+            </div>
+          </div>
+        </div>
+        <div class="pr-card pr-script-card">
+          <div class="pr-script-head">
+            <span>SPEAKER SCRIPT / 演讲者讲稿</span>
+            <div style="display:flex;gap:6px;">
+              <button class="pr-btn" id="pr-font-dn">A-</button>
+              <button class="pr-btn" id="pr-font-up">A+</button>
+            </div>
+          </div>
+          <div class="pr-script-text" id="pr-notes"></div>
+        </div>
+        <div class="pr-nav-bar">
+          <button class="pr-btn" id="pr-prev" style="padding:12px 22px;font-size:13px;">← PREV (←)</button>
+          <span style="font-family:var(--font-mono);font-size:11px;color:#9ca3af;">快捷键：→ / Space 推进 · ← 返回 · M 配乐 · H 纯净大屏</span>
+          <button class="pr-btn primary" id="pr-next">NEXT STEP / SCENE (→)</button>
+        </div>
+      </div>
+      <div class="pr-side">
+        <div class="pr-card">
+          <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.16em;color:#9ca3af;">UP NEXT / 下一页预告</div>
+          <div class="pr-next-title" id="pr-next-title">—</div>
+          <div class="pr-next-note" id="pr-next-note">—</div>
+        </div>
+        <div class="pr-card pr-list-card">
+          <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.16em;color:#9ca3af;">32 SCENES QUICK JUMP / 点击直达</div>
+          <div class="pr-list" id="pr-list"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(rootEl);
+
+  const sendCmd = (cmd, value = null, shift = false) => {
+    const msg = { type: 'AM_CMD', cmd, value, shift };
+    if (syncChannel) syncChannel.postMessage(msg);
+    if (window.opener && !window.opener.closed) {
+      try { window.opener.postMessage(msg, '*'); } catch (e) {}
+    }
+  };
+
+  let curFontSize = 23;
+  const listEl = document.getElementById('pr-list');
+  sceneMeta.forEach((m, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'pr-list-item';
+    btn.id = `pr-item-${i}`;
+    btn.innerHTML = `<span class="pr-list-idx">${String(i + 1).padStart(2, '0')}</span><span>${m.title}</span>`;
+    btn.onclick = () => sendCmd('goto', i);
+    listEl.appendChild(btn);
+  });
+
+  function renderPresenterState(st) {
+    if (!st || st.type !== 'AM_STATE') return;
+    const cur = sceneMeta[st.idx] || sceneMeta[0];
+    const nxt = sceneMeta[st.idx + 1];
+
+    document.getElementById('pr-member').textContent = `${cur.member} · ACT ${cur.act}`;
+    document.getElementById('pr-title').textContent = cur.title;
+    document.getElementById('pr-num').textContent = `${String(st.idx + 1).padStart(2, '0')} / ${sceneMeta.length}`;
+    document.getElementById('pr-step').textContent = st.maxStep > 0
+      ? `CLICK BEAT: ${st.step} / ${st.maxStep}`
+      : 'SINGLE WAVE';
+    document.getElementById('pr-notes').textContent = cur.notes;
+
+    if (nxt) {
+      document.getElementById('pr-next-title').textContent = `[${String(nxt.idx + 1).padStart(2, '0')}] ${nxt.title}`;
+      document.getElementById('pr-next-note').textContent = `${nxt.member} — ${nxt.notes}`;
+    } else {
+      document.getElementById('pr-next-title').textContent = 'END OF PRESENTATION';
+      document.getElementById('pr-next-note').textContent = 'Final Curtain Call & Q&A.';
+    }
+
+    const bHud = document.getElementById('pr-hud');
+    bHud.textContent = st.hudHidden ? 'CLEAN SCREEN: ON' : 'CLEAN SCREEN: OFF';
+    bHud.classList.toggle('green', !!st.hudHidden);
+
+    const bMus = document.getElementById('pr-music');
+    bMus.textContent = st.musicOn ? '♪ SCORE: ON' : '♪ SCORE: OFF';
+    bMus.classList.toggle('on', !!st.musicOn);
+
+    const bAut = document.getElementById('pr-auto');
+    bAut.textContent = st.autoOn ? '⏸ AUTO: ON' : '▶ AUTO: OFF';
+    bAut.classList.toggle('green', !!st.autoOn);
+
+    document.querySelectorAll('.pr-list-item').forEach((el, i) => {
+      const isCur = i === st.idx;
+      el.classList.toggle('curr', isCur);
+      if (isCur) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
+  if (syncChannel) syncChannel.onmessage = (e) => renderPresenterState(e.data);
+  window.addEventListener('message', (e) => renderPresenterState(e.data));
+
+  document.getElementById('pr-next').onclick = () => sendCmd('next');
+  document.getElementById('pr-prev').onclick = () => sendCmd('prev');
+  document.getElementById('pr-hud').onclick = () => sendCmd('toggleHud');
+  document.getElementById('pr-music').onclick = () => sendCmd('toggleMusic');
+  document.getElementById('pr-auto').onclick = () => sendCmd('toggleAuto');
+  document.getElementById('pr-font-up').onclick = () => { curFontSize = Math.min(38, curFontSize + 2); document.getElementById('pr-notes').style.fontSize = curFontSize + 'px'; };
+  document.getElementById('pr-font-dn').onclick = () => { curFontSize = Math.max(14, curFontSize - 2); document.getElementById('pr-notes').style.fontSize = curFontSize + 'px'; };
+
+  // Presentation Timer
+  let tSec = 0, tRun = false;
+  setInterval(() => {
+    if (!tRun) return;
+    tSec++;
+    const mm = String(Math.floor(tSec / 60)).padStart(2, '0');
+    const ss = String(tSec % 60).padStart(2, '0');
+    document.getElementById('pr-timer').textContent = `${mm}:${ss}`;
+  }, 1000);
+  document.getElementById('pr-t-toggle').onclick = () => {
+    tRun = !tRun;
+    document.getElementById('pr-t-toggle').textContent = tRun ? 'PAUSE' : 'START';
+    document.getElementById('pr-t-toggle').classList.toggle('green', tRun);
+  };
+  document.getElementById('pr-t-reset').onclick = () => {
+    tSec = 0; tRun = false;
+    document.getElementById('pr-timer').textContent = '00:00';
+    document.getElementById('pr-t-toggle').textContent = 'START';
+    document.getElementById('pr-t-toggle').classList.remove('green');
+  };
+
+  // Keyboard control from Presenter Console
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+      e.preventDefault(); sendCmd('next', null, e.shiftKey);
+    } else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') {
+      e.preventDefault(); sendCmd('prev', null, e.shiftKey);
+    } else if (e.key.toLowerCase() === 'm') sendCmd('toggleMusic');
+    else if (e.key.toLowerCase() === 'a') sendCmd('toggleAuto');
+    else if (e.key.toLowerCase() === 'h') sendCmd('toggleHud');
+  });
+
+  // Initial sync request
+  renderPresenterState({ type: 'AM_STATE', idx: 0, step: 0, maxStep: 1, autoOn: false, musicOn: false, hudHidden: false });
+  sendCmd('ping');
+}
 
 </script>
 </body>
